@@ -2,3 +2,6 @@
 .env
 /.metadata/
 out/
+.classpath
+.project
+
