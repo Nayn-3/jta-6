@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class Inventaire {
     public List<Arme> armes;
     public List<Voiture> voitures;
