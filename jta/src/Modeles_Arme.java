@@ -1,7 +1,7 @@
 public enum Modeles_Arme {
     Pistolet("pistolet", 500, Rarete.Commun, 5),
     Mitraillette("mitraillette", 1000, Rarete.Rare, 10),
-    AK47("AK47", 5000, Rarete.Epique, 15);
+    AK47("AK47", 5000, Rarete.Epique, 15),
     RPG("RPG", 15000, Rarete.Legendaire, 30);
 
     private String nom;
