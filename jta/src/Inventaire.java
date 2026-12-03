@@ -1,8 +1,11 @@
-
 public class Inventaire {
-    Public List<Arme> armes;
-    Public List<Voiture> voitures;
-    Public Gilet gilet;
-    Public int argent;
-    Public List<Medicament> medicaments;
+    public List<Arme> armes;
+    public List<Voiture> voitures;
+    public Gilet gilet;
+    public int argent;
+    public List<Medicament> medicaments;
+
+
+
+
 }
