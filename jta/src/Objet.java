@@ -3,12 +3,12 @@ public class Objet {
 
     String nom;
     int valeur;
-    int quantite;
+    public Rarete rarete;
 
-    public Objet(String nom, int valeur, int quantite){
+    public Objet(String nom, int valeur, Rarete rarete){
         this.nom = nom;
         this.valeur = valeur;
-        this.quantite = quantite;
+        this.rarete = rarete;
     }
 
 }

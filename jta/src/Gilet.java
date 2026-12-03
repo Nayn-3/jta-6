@@ -1,7 +1,7 @@
 public class Gilet extends Objet {
 	int defense;
-	public Gilet(String nom, int valeur, int quantite, int defense) {
-		super(nom, valeur, quantite);
+	public Gilet(String nom, int valeur, int defense, Rarete rarete) {
+		super(nom, valeur, rarete);
 		this.defense = defense;
 	}
 }
