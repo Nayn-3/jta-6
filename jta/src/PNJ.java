@@ -1,57 +1,60 @@
-public class PNJ extends Personnage {
-    int experience;
-    int argent;
+import java.util.Random;
 
-    public PNJ(String nom, int vie, int attaque, int gilet, int experience, int argent) {
+public class PNJ extends Personnage {
+    int experience;  // XP donnée au joueur quand le PNJ est vaincu
+    int argent;      // argent donné au joueur quand le PNJ est vaincu
+    int precision;   // chance de toucher sa cible, en % (le sujet : "s'il arrive à vous toucher")
+
+    private static final Random random = new Random();
+
+    public PNJ(String nom, int vie, int attaque, int gilet, int experience, int argent, int precision) {
         super(nom, vie, attaque, gilet);
         this.experience = experience;
         this.argent = argent;
+        this.precision = precision;
     }
 
+    // Tire au sort si l'attaque du PNJ touche
+    public boolean toucheSaCible() {
+        return random.nextInt(100) < precision;
+    }
+
+    // Les stats de l'ennemi augmentent de 15 % par niveau du joueur
     private static double multiplicateurNiveau(int niveauJoueur) {
         int niveauValide = Math.max(1, niveauJoueur);
         return 1.0 + (niveauValide - 1) * 0.15;
     }
 
-    public static PNJ membreGangRival(int niveauJoueur) {
+    // Crée un PNJ à partir de ses stats de base, adaptées au niveau du joueur
+    // (la précision, elle, ne change pas avec le niveau)
+    private static PNJ creer(String nom, int vie, int attaque, int gilet, int experience, int argent,
+                             int precision, int niveauJoueur) {
         double mult = multiplicateurNiveau(niveauJoueur);
         return new PNJ(
-                "Viper",
-                (int) Math.round(85 * mult),
-                (int) Math.round(18 * mult),
-                (int) Math.round(4 * mult),
-                (int) Math.round(50 * mult),
-                (int) Math.round(120 * mult)
+                nom,
+                (int) Math.round(vie * mult),
+                (int) Math.round(attaque * mult),
+                (int) Math.round(gilet * mult),
+                (int) Math.round(experience * mult),
+                (int) Math.round(argent * mult),
+                precision
         );
+    }
+
+    public static PNJ membreGangRival(int niveauJoueur) {
+        return creer("Viper", 85, 18, 4, 50, 120, 75, niveauJoueur);
     }
 
     public static PNJ policier(int niveauJoueur) {
-        double mult = multiplicateurNiveau(niveauJoueur);
-        return new PNJ(
-                "Agent de Slice City",
-                (int) Math.round(100 * mult),
-                (int) Math.round(20 * mult),
-                (int) Math.round(8 * mult),
-                (int) Math.round(70 * mult),
-                (int) Math.round(150 * mult)
-        );
+        return creer("Agent de Slice City", 100, 20, 8, 70, 150, 85, niveauJoueur);
     }
 
     public static PNJ animalSauvage(int niveauJoueur) {
-        double mult = multiplicateurNiveau(niveauJoueur);
-        return new PNJ(
-                "Rottweiler enragé",
-                (int) Math.round(65 * mult),
-                (int) Math.round(22 * mult),
-                0,
-                (int) Math.round(40 * mult),
-                (int) Math.round(50 * mult)
-        );
+        return creer("Rottweiler enragé", 65, 22, 0, 40, 50, 70, niveauJoueur);
     }
-    
+
     public static PNJ adversaireAleatoire(int niveauJoueur) {
-        int tirage = (int) (Math.random() * 3);
-        return switch (tirage) {
+        return switch (random.nextInt(3)) {
             case 0 -> membreGangRival(niveauJoueur);
             case 1 -> policier(niveauJoueur);
             default -> animalSauvage(niveauJoueur);
