@@ -1,6 +1,6 @@
 package Objets;
 
-// Objets à collectionner : ils ne servent à rien en combat mais se revendent en boutique
+// objets de collection, ils servent juste à être revendus
 public enum Modeles_Collection {
     CHAINE("chaine en argent", 150, Rarete.Commun),
     MONTRE("montre en or", 600, Rarete.Rare),

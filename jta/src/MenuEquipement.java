@@ -5,16 +5,15 @@ import Objets.Objet;
 
 import java.util.Scanner;
 
-// Menu pour équiper Brandon et Maria avec les objets de l'inventaire partagé.
-// Chaque personnage a sa propre arme et son propre gilet.
-// Un objet équipé par l'un ne peut pas être équipé en même temps par l'autre.
+// menu pour équiper Brandon et Maria
+// chacun a son arme et son gilet mais ils piochent dans le meme inventaire
+// donc on peut pas équiper un truc que l'autre a déjà
 public class MenuEquipement {
 
     public void ouvrir(Joueur brandon, Joueur maria, Scanner scanner) {
         ouvrir(brandon, maria, brandon, scanner);
     }
 
-    // selectionne = le personnage affiché en premier dans le menu
     public void ouvrir(Joueur brandon, Joueur maria, Joueur selectionne, Scanner scanner) {
         boolean dansMenu = true;
 
@@ -99,7 +98,7 @@ public class MenuEquipement {
         System.out.println(joueur.nom + " équipe le gilet " + choisi.nom + ".");
     }
 
-    // Indique si l'objet est déjà équipé par l'un des deux personnages
+    // pour afficher qui porte l'objet
     private String quiPorte(Objet objet, Joueur joueur, Joueur autre) {
         if (objet == joueur.armeEquipee || objet == joueur.giletEquipe) {
             return " (équipé par " + joueur.nom + ")";
@@ -110,7 +109,7 @@ public class MenuEquipement {
         return "";
     }
 
-    // Demande un numéro entre 1 et taille. Retourne l'index (0..taille-1) ou -1 pour annuler.
+    // renvoie l'index dans la liste, ou -1 si on fait retour
     private int choisirIndex(int taille, Scanner scanner) {
         System.out.println("0. Retour");
         int choix = lireChoix(scanner);
@@ -120,7 +119,7 @@ public class MenuEquipement {
         return choix - 1;
     }
 
-    // Lit un entier au clavier (-1 si l'entrée n'est pas un nombre)
+    // -1 si le joueur ne tape pas un nombre
     private int lireChoix(Scanner scanner) {
         if (!scanner.hasNextInt()) {
             scanner.nextLine();

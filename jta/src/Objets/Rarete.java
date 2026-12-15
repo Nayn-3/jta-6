@@ -1,7 +1,7 @@
 package Objets;
 
 public enum Rarete {
-    // Le poids sert au tirage du butin : plus il est grand, plus l'objet tombe souvent
+    // tirage du butin aléatoire (plus c'est grand plus souvent ça tombe)
     Commun(60), Rare(25), Epique(12), Legendaire(3);
 
     public final int poids;

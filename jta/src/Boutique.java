@@ -7,9 +7,9 @@ import java.util.Scanner;
 
 public class Boutique {
 
-    // Menu principal de la boutique : on reste dedans jusqu'à ce que le joueur choisisse de sortir
+    // on reste dans la boutique tant qu'on choisit pas 0
     public void ouvrir(Joueur brandon, Joueur maria, Scanner scanner) {
-        Inventaire inventaire = brandon.inventaire; // inventaire partagé
+        Inventaire inventaire = brandon.inventaire; // c'est le meme pour les 2
         boolean dansBoutique = true;
         while (dansBoutique) {
             System.out.println("\n===== BOUTIQUE DE SLICE CITY =====");
@@ -34,7 +34,7 @@ public class Boutique {
         System.out.println("Vous sortez de la boutique.");
     }
 
-    // ----- Achats : le prix d'un objet est sa valeur -----
+    // achats  prix = valeur de l'objet
 
     private void acheterArme(Inventaire inventaire, Scanner scanner) {
         Modeles_Arme[] modeles = Modeles_Arme.values();
@@ -96,9 +96,6 @@ public class Boutique {
         }
     }
 
-    // ----- Vente -----
-    // Les objets à collectionner se revendent à leur valeur,
-    // le reste (armes, gilets, voitures, médicaments) à moitié prix.
 
     private void vendre(Inventaire inventaire, Joueur brandon, Joueur maria, Scanner scanner) {
         List<Objet> tous = new ArrayList<>();
@@ -122,13 +119,13 @@ public class Boutique {
         Objet vendu = tous.get(index);
         int prix = prixRevente(vendu, inventaire);
 
-        // Si l'objet vendu était équipé, on le retire au personnage qui le portait
+        // si quelqu'un l'avait équipé on lui enlève
         for (Joueur j : new Joueur[] { brandon, maria }) {
             if (j.armeEquipee == vendu) j.armeEquipee = null;
             if (j.giletEquipe == vendu) j.giletEquipe = null;
         }
 
-        // On le retire de la liste où il se trouve
+        // on l'enlève de sa liste 
         inventaire.objetsCollection.remove(vendu);
         inventaire.armes.remove(vendu);
         inventaire.gilets.remove(vendu);
@@ -146,9 +143,8 @@ public class Boutique {
         return objet.valeur / 2;
     }
 
-    // ----- Outils -----
 
-    // Débite le prix de l'objet. Retourne true si l'achat a réussi.
+    // false si on a pas assez d'argent
     private boolean payer(Inventaire inventaire, Objet objet) {
         if (inventaire.depenserArgent(objet.valeur)) {
             System.out.println("Vous achetez " + objet.nom + " pour " + objet.valeur + " $.");
@@ -158,7 +154,7 @@ public class Boutique {
         return false;
     }
 
-    // Demande un numéro entre 1 et taille. Retourne l'index (0..taille-1) ou -1 pour annuler.
+    // renvoie l'index dans la liste, ou -1 si on fait retour
     private int choisirIndex(int taille, Scanner scanner) {
         System.out.println("0. Retour");
         int choix = lireChoix(scanner);
@@ -168,7 +164,7 @@ public class Boutique {
         return choix - 1;
     }
 
-    // Lit un entier au clavier (-1 si l'entrée n'est pas un nombre)
+    // -1 si le joueur tape pas un nombre
     private int lireChoix(Scanner scanner) {
         if (!scanner.hasNextInt()) {
             scanner.nextLine();

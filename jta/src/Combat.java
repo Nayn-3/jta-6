@@ -15,7 +15,7 @@ public class Combat {
         this(brandon, maria, brandon, ennemi, scanner);
     }
 
-    // premier = le personnage qui commence le combat (s'il n'est pas KO)
+    // premier = celui qui commence (sauf s'il est KO)
     public Combat(Joueur brandon, Joueur maria, Joueur premier, PNJ ennemi, Scanner scanner) {
         this.brandon = brandon;
         this.maria = maria;
@@ -25,7 +25,7 @@ public class Combat {
         this.scanner = scanner;
     }
 
-    // Lance le combat. Retourne true en cas de victoire.
+    // renvoie true si on gagne
     public boolean demarrer() {
         System.out.println("Début du combat contre " + ennemi.nom + " !");
 
@@ -38,7 +38,7 @@ public class Combat {
             boolean tourTermine = tourJoueur();
 
             if (!tourTermine) {
-                continue; // action annulée ou invalide : le joueur rejoue
+                continue; // mauvais choix -> on redemande
             }
 
             if (ennemi.vie > 0) {
@@ -56,12 +56,12 @@ public class Combat {
         }
     }
 
-    // Après une victoire : XP pour les deux personnages, argent et butin dans l'inventaire partagé
+    // xp + argent + butin quand on gagne
     private void distribuerRecompenses() {
         PNJ pnj = ennemi;
         System.out.println("\n--- Récompenses ---");
 
-        // L'XP est donnée aux personnages encore debout
+        // ceux qui sont KO ne gagnent pas d'xp
         for (Joueur j : new Joueur[] { brandon, maria }) {
             if (j.vie > 0) {
                 j.gagnerExperience(pnj.experience);
@@ -104,12 +104,12 @@ public class Combat {
                 return true;
             }
             case 2 -> {
-                // Si aucun médicament n'est utilisé, le tour n'est pas consommé
+                // si on ne se soigne pas on ne perd pas son tour
                 return soigner(actif);
             }
             case 3 -> {
                 if (autre.vie > 0) {
-                    // Alterner compte comme une action : l'ennemi attaque ensuite
+                    // changer de perso compte comme un tour
                     actif = autre;
                     System.out.println("Vous passez sur " + actif.nom + " !");
                     return true;
@@ -135,12 +135,12 @@ public class Combat {
     }
 
     private void attaquer(Personnage lanceur, Personnage cible) {
-        // Dégâts = attaque totale (arme comprise), réduits par la défense totale (gilet compris)
+        // on prend en compte l'arme et le gilet
         int degats = cible.recevoirDegats(lanceur.attaqueTotale());
         System.out.println(lanceur.nom + " attaque " + cible.nom + " et inflige " + degats + " dégâts (PV restants de " + cible.nom + " : " + cible.vie + ").");
     }
 
-    // Utilise un médicament de l'inventaire partagé. Retourne true si le tour est joué.
+    // renvoie false si on a pas utilisé de medicaments
     private boolean soigner(Joueur personnage) {
         Inventaire inv = personnage.inventaire;
         if (inv.medicaments.isEmpty()) {
@@ -148,7 +148,7 @@ public class Combat {
             return false;
         }
         if (personnage.vie >= personnage.vieMax) {
-            System.out.println(personnage.nom + " a déjà tous ses PV, inutile de gaspiller un médicament.");
+            System.out.println(personnage.nom + " a déjà tous ses PV, inutile de gaspiller un medicament.");
             return false;
         }
 
@@ -169,7 +169,7 @@ public class Combat {
 
         int soin = inv.utiliserMedicament(choix - 1);
         if (soin == 0) {
-            System.out.println("Aucun médicament utilisé.");
+            System.out.println("Aucun medicament utilisé.");
             return false;
         }
         int recupere = personnage.seSoigner(soin);
