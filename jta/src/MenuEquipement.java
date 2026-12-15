@@ -1,3 +1,8 @@
+import Joueur.*;
+import Objets.Arme;
+import Objets.Gilet;
+import Objets.Objet;
+
 import java.util.Scanner;
 
 // Menu pour équiper Brandon et Maria avec les objets de l'inventaire partagé.

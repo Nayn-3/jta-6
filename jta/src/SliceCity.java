@@ -1,3 +1,8 @@
+import Joueur.*;
+import Objets.Modeles_Voiture;
+import Objets.Objet;
+import Objets.Voiture;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

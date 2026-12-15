@@ -1,3 +1,5 @@
+package Objets;
+
 public enum Modeles_Voiture {
     PEUGEOT("206", 1000, Rarete.Commun),
     AUDI("RS3", 10000, Rarete.Rare),

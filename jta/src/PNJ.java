@@ -1,9 +1,10 @@
+import Joueur.*;
 import java.util.Random;
 
 public class PNJ extends Personnage {
-    int experience;  // XP donnée au joueur quand le PNJ est vaincu
-    int argent;      // argent donné au joueur quand le PNJ est vaincu
-    int precision;   // chance de toucher sa cible, en % (le sujet : "s'il arrive à vous toucher")
+    public int experience;  // XP donnée au joueur quand le PNJ est vaincu
+    public int argent;      // argent donné au joueur quand le PNJ est vaincu
+    public int precision;   // chance de toucher sa cible, en % (le sujet : "s'il arrive à vous toucher")
 
     private static final Random random = new Random();
 

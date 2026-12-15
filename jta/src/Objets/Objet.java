@@ -1,8 +1,9 @@
+package Objets;
 
 public class Objet {
 
-    String nom;
-    int valeur;
+    public String nom;
+    public int valeur;
     public Rarete rarete;
 
     public Objet(String nom, int valeur, Rarete rarete){

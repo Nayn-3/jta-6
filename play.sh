@@ -1,3 +1,5 @@
 #!/bin/bash
-javac -encoding UTF-8 -d jta/out jta/src/*.java
+cd "$(dirname "$0")"
+rm -rf jta/out
+javac -encoding UTF-8 -d jta/out $(find jta/src -name '*.java')
 java -Dstdout.encoding=UTF-8 -cp jta/out Main

@@ -1,3 +1,5 @@
+package Objets;
+
 public enum Modeles_Gilet {
     LEGER("leger", 100, Rarete.Commun, 10),
     MOYEN("moyen", 300, Rarete.Rare, 25),

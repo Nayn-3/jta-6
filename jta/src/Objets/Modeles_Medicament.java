@@ -1,3 +1,5 @@
+package Objets;
+
 public enum Modeles_Medicament {
     BANDAGE("bandage", 50, Rarete.Commun, 15),
     TROUSSE("trousse de soins", 200, Rarete.Rare, 35),

@@ -1,3 +1,7 @@
+import Joueur.*;
+import Objets.Medicament;
+import Objets.Objet;
+
 import java.util.Scanner;
 
 public class Combat {

@@ -1,3 +1,5 @@
+package Objets;
+
 public enum Modeles_Arme {
     Pistolet("pistolet", 500, Rarete.Commun, 5),
     Mitraillette("mitraillette", 1000, Rarete.Rare, 10),

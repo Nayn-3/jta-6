@@ -1,3 +1,4 @@
+import Joueur.*;
 import java.util.Scanner;
 
 public class Main {

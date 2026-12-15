@@ -1,3 +1,5 @@
+package Objets;
+
 // Objets à collectionner : ils ne servent à rien en combat mais se revendent en boutique
 public enum Modeles_Collection {
     CHAINE("chaine en argent", 150, Rarete.Commun),

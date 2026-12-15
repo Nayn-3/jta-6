@@ -1,9 +1,14 @@
+package Joueur;
+
+import Objets.Arme;
+import Objets.Gilet;
+
 public class Joueur extends Personnage {
-    int niveau;
-    int experience; // XP accumulée vers le prochain niveau
-    Inventaire inventaire; // inventaire partagé entre Brandon et Maria
-    Arme armeEquipee;      // arme équipée par CE personnage (null = aucune)
-    Gilet giletEquipe;     // gilet équipé par CE personnage (null = aucun)
+    public int niveau;
+    public int experience; // XP accumulée vers le prochain niveau
+    public Inventaire inventaire; // inventaire partagé entre Brandon et Maria
+    public Arme armeEquipee;      // arme équipée par CE personnage (null = aucune)
+    public Gilet giletEquipe;     // gilet équipé par CE personnage (null = aucun)
 
     public Joueur(String nom, int vie, int attaque, int gilet, Inventaire inventaire) {
         super(nom, vie, attaque, gilet);

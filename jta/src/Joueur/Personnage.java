@@ -1,10 +1,12 @@
+package Joueur;
+
 
 public class Personnage {
-	String nom;
-	int vie;
-	int vieMax; // PV maximum : on ne peut pas se soigner au-delà
-	int attaque;
-	int gilet;
+	public String nom;
+	public int vie;
+	public int vieMax; // PV maximum : on ne peut pas se soigner au-delà
+	public int attaque;
+	public int gilet;
 	
 	public Personnage(String nom, int vie, int attaque, int gilet) {
 		this.nom = nom;
