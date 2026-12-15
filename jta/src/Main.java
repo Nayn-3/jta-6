@@ -4,11 +4,11 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // Un seul inventaire partagé par Brandon et Maria, avec un peu d'argent au départ
+        // un seul inventaire pour les deux, on commence avec 500$
         Inventaire inventaire = new Inventaire(500);
         Joueur brandon = Joueur.brandon(inventaire);
         Joueur maria = Joueur.maria(inventaire);
-        Joueur actif = brandon; // personnage contrôlé (il commence les combats)
+        Joueur actif = brandon; // celui qui commence les combats
 
         SliceCity ville = new SliceCity();
         Boutique boutique = new Boutique();

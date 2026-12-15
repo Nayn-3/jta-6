@@ -1,9 +1,9 @@
 public class Joueur extends Personnage {
     int niveau;
-    int experience; // XP accumulée vers le prochain niveau
-    Inventaire inventaire; // inventaire partagé entre Brandon et Maria
-    Arme armeEquipee;      // arme équipée par CE personnage (null = aucune)
-    Gilet giletEquipe;     // gilet équipé par CE personnage (null = aucun)
+    int experience;
+    Inventaire inventaire; // le m^^eme pour les deux
+    Arme armeEquipee; 
+    Gilet giletEquipe; 
 
     public Joueur(String nom, int vie, int attaque, int gilet, Inventaire inventaire) {
         super(nom, vie, attaque, gilet);
@@ -22,31 +22,30 @@ public class Joueur extends Personnage {
         return new Joueur("Maria", 90, 28, 4, inventaire);
     }
 
-    // Attaque de base + attaque de l'arme équipée
+    // attaque + bonus de l'arme
     @Override
     public int attaqueTotale() {
         return this.attaque + (armeEquipee == null ? 0 : armeEquipee.attaque);
     }
 
-    // Défense de base + défense du gilet équipé
+    // défense + bonus du gilet
     @Override
     public int defenseTotale() {
         return this.gilet + (giletEquipe == null ? 0 : giletEquipe.defense);
     }
 
-    // Affiche le résumé de l'équipement du personnage
     public void afficherEquipement() {
         System.out.println(nom + " | Arme : " + (armeEquipee == null ? "aucune" : armeEquipee.nom)
                 + " | Gilet : " + (giletEquipe == null ? "aucun" : giletEquipe.nom)
                 + " | ATK " + attaqueTotale() + " | DEF " + defenseTotale());
     }
 
-    // XP nécessaire pour passer au niveau suivant
+    // il faut 100 xp pour le niv 2, 200 pour le niv 3 etc......
     public int xpPourNiveauSuivant() {
         return 100 * niveau;
     }
 
-    // Ajoute de l'XP et fait monter de niveau autant de fois que nécessaire
+    // while au cas où on gagne plusieurs niveaux d'un coup
     public void gagnerExperience(int xp) {
         if (xp <= 0) {
             return;
@@ -59,7 +58,7 @@ public class Joueur extends Personnage {
         }
     }
 
-    // Passage de niveau : les statistiques de base augmentent et les PV sont restaurés
+    // level up : stats en plus et on remet la vie au max
     private void monterNiveau() {
         niveau++;
         vieMax += 10;

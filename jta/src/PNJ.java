@@ -1,9 +1,9 @@
 import java.util.Random;
 
 public class PNJ extends Personnage {
-    int experience;  // XP donnée au joueur quand le PNJ est vaincu
-    int argent;      // argent donné au joueur quand le PNJ est vaincu
-    int precision;   // chance de toucher sa cible, en % (le sujet : "s'il arrive à vous toucher")
+    int experience; // xp gagnée si on le bat
+    int argent; // argent gagné si on le bat
+    int precision; // chance de toucher en %
 
     private static final Random random = new Random();
 
@@ -14,19 +14,17 @@ public class PNJ extends Personnage {
         this.precision = precision;
     }
 
-    // Tire au sort si l'attaque du PNJ touche
     public boolean toucheSaCible() {
         return random.nextInt(100) < precision;
     }
 
-    // Les stats de l'ennemi augmentent de 15 % par niveau du joueur
+    // +15% de stats par niveau du joueur
     private static double multiplicateurNiveau(int niveauJoueur) {
         int niveauValide = Math.max(1, niveauJoueur);
         return 1.0 + (niveauValide - 1) * 0.15;
     }
 
-    // Crée un PNJ à partir de ses stats de base, adaptées au niveau du joueur
-    // (la précision, elle, ne change pas avec le niveau)
+    // stats de base * multiplicateur 
     private static PNJ creer(String nom, int vie, int attaque, int gilet, int experience, int argent,
                              int precision, int niveauJoueur) {
         double mult = multiplicateurNiveau(niveauJoueur);

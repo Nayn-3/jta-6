@@ -2,16 +2,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Inventaire {
-    // Inventaire partagé entre Brandon et Maria.
-    // Ce que chacun a équipé est stocké dans Joueur (armeEquipee / giletEquipe).
+    // inventaire commun à Brandon et Maria
+    
     public List<Arme> armes;
     public List<Gilet> gilets;
     public List<Voiture> voitures;
     public List<Medicament> medicaments;
-    public List<Objet> objetsCollection; // objets à collectionner, revendables en boutique
+    public List<Objet> objetsCollection; // objets à revendre
     public int argent;
 
-    // Au début du jeu l'inventaire est vide, on a seulement un peu d'argent
+    // un peu d'argent au début
     public Inventaire(int argentDepart) {
         this.armes = new ArrayList<>();
         this.gilets = new ArrayList<>();
@@ -21,7 +21,6 @@ public class Inventaire {
         this.argent = argentDepart;
     }
 
-    // ----- Ajout d'objets -----
 
     public void ajouterArme(Arme arme) {
         armes.add(arme);
@@ -43,7 +42,6 @@ public class Inventaire {
         objetsCollection.add(objet);
     }
 
-    // ----- Argent -----
 
     public void gagnerArgent(int montant) {
         if (montant > 0) {
@@ -51,7 +49,7 @@ public class Inventaire {
         }
     }
 
-    // Retourne true si le paiement a pu se faire
+    // false si pas assez d'argent
     public boolean depenserArgent(int montant) {
         if (montant < 0 || montant > argent) {
             return false;
@@ -60,9 +58,8 @@ public class Inventaire {
         return true;
     }
 
-    // ----- Médicaments -----
 
-    // Retire le médicament de l'inventaire et retourne les PV qu'il rend (0 si index invalide)
+    // enlève le medicament et renvoie combien il soigne
     public int utiliserMedicament(int index) {
         if (index < 0 || index >= medicaments.size()) {
             return 0;
@@ -71,7 +68,6 @@ public class Inventaire {
         return m.soin;
     }
 
-    // ----- Affichage -----
 
     public void afficher() {
         System.out.println("===== INVENTAIRE =====");

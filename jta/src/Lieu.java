@@ -1,4 +1,4 @@
-// Les lieux de Slice City. Chaque lieu a son type d'ennemi.
+// lieux de Slice City, chacun avec son type d'ennemi
 public enum Lieu {
     PORT("le port de Slice City", TypeEnnemi.GANG),
     QUARTIER_EST("les ruelles du quartier Est", TypeEnnemi.GANG),
@@ -17,7 +17,6 @@ public enum Lieu {
         this.typeEnnemi = typeEnnemi;
     }
 
-    // Crée l'ennemi qu'on peut croiser dans ce lieu
     public PNJ creerEnnemi(int niveauJoueur) {
         return switch (typeEnnemi) {
             case GANG -> PNJ.membreGangRival(niveauJoueur);

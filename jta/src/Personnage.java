@@ -2,7 +2,7 @@
 public class Personnage {
 	String nom;
 	int vie;
-	int vieMax; // PV maximum : on ne peut pas se soigner au-delà
+	int vieMax; // on ne peut pas se soigner au dessus 
 	int attaque;
 	int gilet;
 	
@@ -18,12 +18,12 @@ public class Personnage {
         return this.vie > 0;
     }
 
-    // Attaque totale (Joueur ajoute le bonus de son arme équipée)
+    // Dans Jouuer pour l'attaque totale (avec les différentes armes)
     public int attaqueTotale() {
         return this.attaque;
     }
 
-    // Défense totale (Joueur ajoute le bonus de son gilet équipé)
+    // dans Joueur pour la defense totale (avec les différents gilets)
     public int defenseTotale() {
         return this.gilet;
     }
@@ -39,7 +39,7 @@ public class Personnage {
         return degatsFinaux;
     }
 
-    // Soigne sans dépasser vieMax. Retourne les PV réellement récupérés.
+    // renvoie les pv vraiment récupérés (à cause de vieMax)
     public int seSoigner(int montantSoin) {
         if (montantSoin <= 0) {
             return 0;

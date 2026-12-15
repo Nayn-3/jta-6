@@ -2,12 +2,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// Tirage aléatoire du butin laissé par un ennemi vaincu
+// gère les objets qu'on gagne aléatoirement
 public class Butin {
-    private static final int CHANCE_BUTIN = 30; // % de chance d'obtenir un objet
+    private static final int CHANCE_BUTIN = 30; // en %
     private static final Random random = new Random();
 
-    // Retourne un objet au hasard, ou null si l'ennemi ne laisse rien
+    // null si l'ennemi lache rien
     public static Objet tirer() {
         if (random.nextInt(100) >= CHANCE_BUTIN) {
             return null;
@@ -15,10 +15,10 @@ public class Butin {
         return tirerObjet();
     }
 
-    // Retourne toujours un objet au hasard (utilisé aussi pour les caches de Slice City)
+    // on a forcément un objet (pour les caches)
     public static Objet tirerObjet() {
 
-        // on choisit la catégorie d'objet
+        // d'abord le type d'objet
         List<Objet> possibles = new ArrayList<>();
         switch (random.nextInt(5)) {
             case 0 -> { for (Modeles_Arme m : Modeles_Arme.values()) possibles.add(m.Creer_arme()); }
@@ -28,11 +28,11 @@ public class Butin {
             default -> { for (Modeles_Collection m : Modeles_Collection.values()) possibles.add(m.creerObjet()); }
         }
 
-        // on tire un objet de cette catégorie selon sa rareté
+        // puis l'objet selon la rareté
         return tirageSelonRarete(possibles);
     }
 
-    // Tire un objet de la liste : les objets communs sortent plus souvent que les légendaires
+    // les communs tombent plus souvent que les légendaires
     public static Objet tirageSelonRarete(List<Objet> objets) {
         int total = 0;
         for (Objet o : objets) {
@@ -48,7 +48,7 @@ public class Butin {
         return objets.get(0); 
     }
 
-    // Range l'objet dans la bonne liste de l'inventaire selon son type
+    // met l'objet dans la bonne liste
     public static void ajouterAInventaire(Objet objet, Inventaire inventaire) {
         if (objet instanceof Arme a) {
             inventaire.ajouterArme(a);
