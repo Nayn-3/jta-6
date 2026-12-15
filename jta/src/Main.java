@@ -1,4 +1,5 @@
 import Joueur.*;
+import Serveur.*;
 import java.util.Scanner;
 
 public class Main {
@@ -13,6 +14,7 @@ public class Main {
 
         SliceCity ville = new SliceCity();
         Boutique boutique = new Boutique();
+        Serveur serveur = new Serveur();
         MenuEquipement menuEquipement = new MenuEquipement();
 
         System.out.println("Bienvenue à Slice City, Brandon et Maria !");
@@ -29,6 +31,7 @@ public class Main {
             System.out.println("3. S'équiper");
             System.out.println("4. Aller à la boutique (acheter / vendre)");
             System.out.println("5. Passer à " + autre.nom);
+            System.out.println("6. Combat Multijoueur");
             System.out.println("0. Quitter");
 
             int choix = -1;
@@ -50,6 +53,7 @@ public class Main {
                     actif = autre;
                     System.out.println("Vous contrôlez maintenant " + actif.nom + ".");
                 }
+                case 6 -> serveur.interfaceMult(scanner);
                 case 0 -> enJeu = false;
                 default -> System.out.println("Choix invalide.");
             }
