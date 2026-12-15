@@ -46,4 +46,4 @@ Les deux joueurs jouent sur le même ordinateur, chacun dans son terminal.
 - Rédaction du README
 - debugging
 - Refactor du code
- Commentaires dans le code  
+- Commentaires dans le code  
