@@ -1,5 +1,9 @@
 # JTA 6 : Slice City
 
+Noms:
+Yann Melchers
+Mathis Roquillon
+
 Jeu en console : Brandon et Maria dans la ville de Slice City.
 
 ## Prérequis
